@@ -1,0 +1,1927 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Uganda Verify — Verified Pros Across Uganda</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            xblack: '#000000',
+            xcard: '#16181C',
+            xsurface: '#16181C',
+            xborder: '#2F3336',
+            xmuted: '#71767B',
+            xtext: '#E7E9EA',
+            verify: '#00BA7C',
+            xblue: '#1D9BF0',
+            mtn: '#FFCC00',
+            airtel: '#FF0000',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #000000;
+      color: #E7E9EA;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.2s ease-out forwards;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .pulse-dot {
+      animation: pulseDot 2s infinite;
+    }
+  </style>
+</head>
+<body class="bg-xblack text-xtext min-h-screen antialiased pb-24">
+
+  <!-- Main App Container (Centered X-style feed) -->
+  <div class="max-w-2xl mx-auto min-h-screen border-x border-xborder/80 bg-xblack relative">
+
+    <!-- 1. Sticky Top Header -->
+    <header class="sticky top-0 z-30 bg-xblack/85 backdrop-blur-md border-b border-xborder px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Brand Logo -->
+          <div class="w-9 h-9 rounded-full bg-verify text-black flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight text-white truncate">
+              Uganda Verify
+            </h1>
+            <div class="flex items-center gap-1.5 text-xs text-xmuted">
+              <span class="w-1.5 h-1.5 rounded-full bg-verify pulse-dot inline-block"></span>
+              <span class="truncate">Verified Pros Across Uganda</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary CTA -->
+        <button onclick="openVerifyModal()" class="shrink-0 bg-white hover:bg-neutral-200 active:scale-95 text-black font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full transition flex items-center gap-1.5 cursor-pointer">
+          <span>Get Verified (Pro)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Location Filter + Live Search + Category Chips -->
+    <section class="sticky top-[61px] z-20 bg-xblack/92 backdrop-blur-md border-b border-xborder px-4 pt-3 pb-2.5 space-y-2.5">
+      <!-- Search Bar & District Selector Row -->
+      <div class="flex flex-col sm:flex-row gap-2">
+        <!-- Live Search -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-xmuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search name, trade, town or district..."
+            class="w-full bg-xcard text-white placeholder-xmuted text-sm rounded-full pl-10 pr-9 py-2.5 border border-xborder focus:border-xblue focus:outline-none transition"
+            oninput="handleSearch(this.value)"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xmuted hover:text-white p-1"
+            aria-label="Clear search"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- District Dropdown -->
+        <div class="relative sm:w-44 shrink-0">
+          <select
+            id="districtSelect"
+            onchange="handleDistrictChange(this.value)"
+            class="w-full appearance-none bg-xcard text-white text-xs sm:text-sm font-medium rounded-full pl-4 pr-9 py-2.5 border border-xborder focus:border-xblue focus:outline-none transition cursor-pointer"
+          >
+            <option value="All">All Districts (15)</option>
+            <optgroup label="Central">
+              <option value="Kampala">Kampala</option>
+              <option value="Wakiso">Wakiso</option>
+              <option value="Mukono">Mukono</option>
+              <option value="Entebbe">Entebbe</option>
+              <option value="Masaka">Masaka</option>
+            </optgroup>
+            <optgroup label="Eastern">
+              <option value="Jinja">Jinja</option>
+              <option value="Mbale">Mbale</option>
+              <option value="Soroti">Soroti</option>
+            </optgroup>
+            <optgroup label="Western">
+              <option value="Mbarara">Mbarara</option>
+              <option value="Fort Portal">Fort Portal</option>
+              <option value="Kabale">Kabale</option>
+              <option value="Hoima">Hoima</option>
+            </optgroup>
+            <optgroup label="Northern">
+              <option value="Gulu">Gulu</option>
+              <option value="Lira">Lira</option>
+              <option value="Arua">Arua</option>
+            </optgroup>
+          </select>
+          <svg class="w-4 h-4 text-xmuted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Region Pills -->
+      <div id="regionPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Sub-bar: Live Stats & Global Quote Trigger -->
+    <div class="px-4 py-2.5 border-b border-xborder flex items-center justify-between gap-2 bg-xcard/60">
+      <div class="text-xs text-xmuted">
+        <span id="providerCount" class="text-white font-bold">0</span> verified pros
+        <span id="activeScopeLabel" class="text-xmuted">across Uganda</span>
+      </div>
+      <button onclick="openQuoteModal()" class="text-xs font-semibold text-xblue hover:underline flex items-center gap-1 cursor-pointer">
+        <span>Request a Quote</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M5 12h14m-7-7 7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Recent Quote Requests Banner -->
+    <div id="recentQuotesSection" class="hidden border-b border-xborder bg-xcard/40 px-4 py-3">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-[11px] font-bold uppercase tracking-wider text-xmuted">Your Recent Quote Requests</h2>
+        <button onclick="clearQuotes()" class="text-[11px] text-xmuted hover:text-white cursor-pointer">Clear</button>
+      </div>
+      <div id="recentQuotesList" class="space-y-2"></div>
+    </div>
+
+    <!-- 3. Feed of Verified Service Provider Cards -->
+    <main id="providersFeed" class="divide-y divide-xborder">
+      <!-- Cards rendered dynamically -->
+    </main>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden py-16 px-6 text-center">
+      <div class="w-12 h-12 rounded-full bg-xcard border border-xborder text-xmuted flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+      </div>
+      <h3 class="text-white font-bold text-base mb-1">No matching pros found</h3>
+      <p class="text-xmuted text-sm mb-4">Try another region, district, or trade—or send a free quote request.</p>
+      <div class="flex items-center justify-center gap-2">
+        <button onclick="resetFilters()" class="px-4 py-2 rounded-full border border-xborder text-white text-xs font-semibold hover:bg-xcard transition cursor-pointer">
+          Reset filters
+        </button>
+        <button onclick="openQuoteModal()" class="px-4 py-2 rounded-full bg-xblue text-white text-xs font-bold hover:brightness-110 transition cursor-pointer">
+          Request a Quote
+        </button>
+      </div>
+    </div>
+
+    <!-- 7. Clean Footer -->
+    <footer class="px-4 py-8 text-center text-xs text-xmuted border-t border-xborder space-y-1.5">
+      <p class="font-bold text-white/90">Uganda Verify &middot; Verified Pros Across Uganda</p>
+      <p>Covering Central, Eastern, Western &amp; Northern Uganda — Kampala, Wakiso, Mukono, Entebbe, Jinja, Mbarara, Gulu, Mbale, Fort Portal, Lira, Arua, Masaka, Kabale, Hoima &amp; Soroti.</p>
+      <p class="text-verify font-medium pt-1">Mobile-Money Ready MVP &middot; MTN MoMo &amp; Airtel Money</p>
+    </footer>
+
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-xblack/92 backdrop-blur-md border-t border-xborder">
+    <div class="max-w-2xl mx-auto grid grid-cols-3 h-16">
+      <button onclick="scrollToTop()" class="flex flex-col items-center justify-center gap-1 text-white cursor-pointer hover:bg-xcard/50 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span class="text-[11px] font-semibold">Directory</span>
+      </button>
+      <button onclick="openQuoteModal()" class="flex flex-col items-center justify-center gap-1 text-xmuted hover:text-xblue cursor-pointer hover:bg-xcard/50 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          <path d="M12 7v6m-3-3h6"/>
+        </svg>
+        <span class="text-[11px] font-medium">Request Quote</span>
+      </button>
+      <button onclick="openVerifyModal()" class="flex flex-col items-center justify-center gap-1 text-xmuted hover:text-verify cursor-pointer hover:bg-xcard/50 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span class="text-[11px] font-medium">Get Verified</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 5. Interactive Request a Quote Modal -->
+  <div id="quoteModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg bg-xcard border border-xborder rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto animate-slide-up">
+      <div class="sticky top-0 bg-xcard/95 backdrop-blur-md border-b border-xborder px-5 py-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">Request a Quote</h2>
+          <p id="quoteModalSubtitle" class="text-xs text-xmuted">Free for customers &middot; Matched with verified pros near you</p>
+        </div>
+        <button onclick="closeQuoteModal()" class="w-8 h-8 rounded-full hover:bg-black/40 flex items-center justify-center text-xmuted hover:text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="quoteForm" onsubmit="submitQuote(event)" class="p-5 space-y-4">
+        <input type="hidden" id="quoteTargetProvider" value="" />
+        <div id="quoteTargetBanner" class="hidden bg-xblue/10 border border-xblue/30 rounded-2xl px-3.5 py-2.5 text-xs text-xblue font-semibold">
+          Requesting quote directly from <span id="quoteTargetName"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-xmuted uppercase tracking-wider mb-1.5">Your Name</label>
+            <input id="quoteName" type="text" required placeholder="e.g., Sarah Namukasa" class="w-full bg-xblack border border-xborder rounded-2xl px-4 py-2.5 text-sm text-white placeholder-xmuted focus:border-xblue focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-xmuted uppercase tracking-wider mb-1.5">District / Town</label>
+            <select id="quoteDistrict" required class="w-full bg-xblack border border-xborder rounded-2xl px-4 py-2.5 text-sm text-white focus:border-xblue focus:outline-none">
+              <option value="Kampala">Kampala</option>
+              <option value="Wakiso">Wakiso</option>
+              <option value="Mukono">Mukono</option>
+              <option value="Entebbe">Entebbe</option>
+              <option value="Masaka">Masaka</option>
+              <option value="Jinja">Jinja</option>
+              <option value="Mbale">Mbale</option>
+              <option value="Soroti">Soroti</option>
+              <option value="Mbarara">Mbarara</option>
+              <option value="Fort Portal">Fort Portal</option>
+              <option value="Kabale">Kabale</option>
+              <option value="Hoima">Hoima</option>
+              <option value="Gulu">Gulu</option>
+              <option value="Lira">Lira</option>
+              <option value="Arua">Arua</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-xmuted uppercase tracking-wider mb-1.5">Phone / WhatsApp Number</label>
+          <input id="quotePhone" type="tel" required placeholder="0772 123 456" class="w-full bg-xblack border border-xborder rounded-2xl px-4 py-2.5 text-sm text-white placeholder-xmuted focus:border-xblue focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-xmuted uppercase tracking-wider mb-1.5">Issue Description</label>
+          <textarea
+            id="quoteDetails"
+            required
+            rows="3"
+            placeholder="Describe what needs fixing or built, plus your preferred time..."
+            class="w-full bg-xblack border border-xborder rounded-2xl px-4 py-3 text-sm text-white placeholder-xmuted focus:border-xblue focus:outline-none resize-none"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-xblue hover:brightness-110 active:scale-[0.99] text-white font-bold text-sm py-3.5 rounded-full transition cursor-pointer">
+          Send Quote Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Get Verified (Pro) Onboarding & Simulated MoMo/Airtel Payment Modal -->
+  <div id="verifyModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg bg-xcard border border-xborder rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto animate-slide-up">
+      <div class="sticky top-0 bg-xcard/95 backdrop-blur-md border-b border-xborder px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg font-extrabold text-white">Get Verified (Pro)</h2>
+          <svg class="w-5 h-5 text-verify" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.4 4.1L17.5 3.6L18.7 6.5L21.5 7.9L20.9 11L22.5 13.7L20.4 16L20.4 19.1L17.3 19.8L15.4 22.3L12.5 21.1L9.6 22.3L7.7 19.8L4.6 19.1L4.6 16L2.5 13.7L4.1 11L3.5 7.9L6.3 6.5L7.5 3.6L10.6 4.1L12 2ZM10.8 15.6L16.5 9.9L15.1 8.5L10.8 12.8L8.9 10.9L7.5 12.3L10.8 15.6Z"/>
+          </svg>
+        </div>
+        <button onclick="closeVerifyModal()" class="w-8 h-8 rounded-full hover:bg-black/40 flex items-center justify-center text-xmuted hover:text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Step 1: Provider Form -->
+      <form id="verifyForm" onsubmit="triggerPaymentPrompt(event)" class="p-5 space-y-3.5">
+        <div class="bg-xblack border border-xborder rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm font-bold text-white">Verified Pro Badge</span>
+              <span class="text-[10px] font-bold bg-verify/15 text-verify px-2 py-0.5 rounded-full">NATIONWIDE</span>
+            </div>
+            <p class="text-xs text-xmuted mt-0.5">Appear at the top of Uganda Verify with direct calls &amp; quotes.</p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-base font-extrabold text-white">25,000 UGX</div>
+            <div class="text-[11px] text-xmuted">/ month</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-xmuted uppercase tracking-wider mb-1">Business Name</label>
+            <input id="provName" type="text" required placeholder="e.g., Nile Solar & Wiring" class="w-full bg-xblack border border-xborder rounded-2xl px-4 py-2.5 text-sm text-white placeholder-xmuted focus:border-verify focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-xmuted uppercase tracking-wider mb-1">Trade</label>
+            <select id="provCategory" required class="w-full bg-xblack border border-xborder rounded-2xl px-4 py-2.5 text-sm text-white focus:border-verify focus:outline-none">
+              <option value="Plumbers">Plumbers</option>
+              <option value="Electricians">Electricians</option>
+              <option value="Mechanics">Mechanics</option>
+              <option value="Metal Fabricators">Metal Fabricators</option>
+              <option value="Delivery & Bodas">Delivery &amp; Bodas</option>
+              <option value="Carpentry">Carpentry</option>
+              <option value="Appliance Repair">Appliance Repair</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-xmuted uppercase tracking-wider mb-1">Region</label>
+            <select id="provRegion" required class="w-full bg-xblack border border-xborder rounded-2xl px-4 py-2.5 text-sm text-white focus:border-verify focus:outline-none">
+              <option value="Central">Central</option>
+              <option value="Eastern">Eastern</option>
+              <option value="Western">Western</option>
+              <option value="Northern">Northern</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-xmuted uppercase tracking-wider mb-1">District / Town</label>
+            <input id="provDistrict" type="text" required placeholder="e.g., Jinja, Mbarara, Gulu" class="w-full bg-xblack border border-xborder rounded-2xl px-4 py-2.5 text-sm text-white placeholder-xmuted focus:border-verify focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-xmuted uppercase tracking-wider mb-1">Starting Price (UGX)</label>
+            <input id="provPrice" type="text" required placeholder="e.g., 35,000 - 120,000" class="w-full bg-xblack border border-xborder rounded-2xl px-4 py-2.5 text-sm text-white placeholder-xmuted focus:border-verify focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-xmuted uppercase tracking-wider mb-1">Phone / WhatsApp</label>
+            <input id="provPhone" type="tel" required placeholder="0772 000 000" class="w-full bg-xblack border border-xborder rounded-2xl px-4 py-2.5 text-sm text-white placeholder-xmuted focus:border-verify focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-xmuted uppercase tracking-wider mb-1">Short Description</label>
+          <input id="provBio" type="text" required placeholder="e.g., Fast, honest service with genuine spare parts." class="w-full bg-xblack border border-xborder rounded-2xl px-4 py-2.5 text-sm text-white placeholder-xmuted focus:border-verify focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-xmuted uppercase tracking-wider mb-1.5">Select Mobile Money</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="momoNetwork" value="MTN MoMo" checked class="peer sr-only" />
+              <div class="rounded-2xl border border-xborder bg-xblack p-3 flex items-center gap-2.5 peer-checked:border-mtn peer-checked:bg-mtn/10 transition">
+                <span class="w-8 h-8 rounded-full bg-mtn text-black font-extrabold text-[10px] flex items-center justify-center shrink-0">MTN</span>
+                <div class="leading-tight">
+                  <div class="text-xs font-bold text-white">MTN MoMo</div>
+                  <div class="text-[10px] text-xmuted">077 / 078 / 076</div>
+                </div>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="momoNetwork" value="Airtel Money" class="peer sr-only" />
+              <div class="rounded-2xl border border-xborder bg-xblack p-3 flex items-center gap-2.5 peer-checked:border-airtel peer-checked:bg-airtel/10 transition">
+                <span class="w-8 h-8 rounded-full bg-airtel text-white font-extrabold text-[9px] flex items-center justify-center shrink-0">Airtel</span>
+                <div class="leading-tight">
+                  <div class="text-xs font-bold text-white">Airtel Money</div>
+                  <div class="text-[10px] text-xmuted">070 / 075 / 074</div>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-verify hover:brightness-110 active:scale-[0.99] text-black font-extrabold text-sm py-3.5 rounded-full transition cursor-pointer">
+          Pay 25,000 UGX &amp; Get Verified
+        </button>
+        <p class="text-[11px] text-center text-xmuted">Simulated USSD PIN prompt &middot; Demo MVP</p>
+      </form>
+
+      <!-- Step 2: Simulated USSD PIN Prompt -->
+      <div id="ussdPromptStep" class="hidden p-6 text-center space-y-4">
+        <div class="w-12 h-12 rounded-full bg-xblack border border-xborder flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6 text-verify animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+            <path d="M12 18h.01"/>
+          </svg>
+        </div>
+        <div>
+          <span id="ussdNetworkBadge" class="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-mtn text-black mb-2">MTN MoMo</span>
+          <h3 class="text-lg font-extrabold text-white">Approve on Your Phone</h3>
+          <p class="text-xs text-xmuted mt-1">
+            Prompt of <strong class="text-white">25,000 UGX</strong> sent to <strong id="ussdPhoneDisplay" class="text-white"></strong>.
+          </p>
+        </div>
+
+        <div class="bg-xblack border border-xborder rounded-2xl p-4 text-left font-mono text-xs space-y-3">
+          <p class="text-white">Confirm payment of <span class="text-verify font-bold">UGX 25,000</span> to <strong>Uganda Verify</strong> for 30-day Verified Pro Badge?</p>
+          <input id="ussdPinInput" type="password" maxlength="5" inputmode="numeric" placeholder="Enter PIN (any 4 digits)" class="w-full bg-xcard border border-xborder rounded-xl px-3 py-2 text-white text-center tracking-widest focus:border-verify focus:outline-none" />
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="cancelUssd()" class="py-2 rounded-xl border border-xborder text-xmuted hover:text-white font-sans font-semibold cursor-pointer">Cancel</button>
+            <button type="button" onclick="confirmUssdPin()" class="py-2 rounded-xl bg-verify text-black font-sans font-bold hover:brightness-110 cursor-pointer">Confirm PIN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Verification Success -->
+      <div id="verifySuccessStep" class="hidden p-8 text-center">
+        <div class="w-14 h-14 rounded-full bg-verify/15 text-verify flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.4 4.1L17.5 3.6L18.7 6.5L21.5 7.9L20.9 11L22.5 13.7L20.4 16L20.4 19.1L17.3 19.8L15.4 22.3L12.5 21.1L9.6 22.3L7.7 19.8L4.6 19.1L4.6 16L2.5 13.7L4.1 11L3.5 7.9L6.3 6.5L7.5 3.6L10.6 4.1L12 2ZM10.8 15.6L16.5 9.9L15.1 8.5L10.8 12.8L8.9 10.9L7.5 12.3L10.8 15.6Z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-extrabold text-white mb-2">You're Verified!</h3>
+        <p class="text-sm text-xmuted mb-6">
+          Payment confirmed via <span id="successNetwork" class="text-white font-semibold"></span>. Your new Verified Pro card is now live at the top of Uganda Verify.
+        </p>
+        <button onclick="finishVerification()" class="w-full bg-white text-black font-bold text-sm py-3 rounded-full hover:bg-neutral-200 transition cursor-pointer">
+          View My Live Profile
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-verify text-black text-xs font-extrabold px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap">
+    Saved!
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. Constants & Pre-populated Uganda-Wide Pros
+    // =========================================================
+    const STORAGE_PROVIDERS_KEY = 'uganda_verify_providers_v1';
+    const STORAGE_QUOTES_KEY = 'uganda_verify_quotes_v1';
+
+    const REGIONS = ['All Uganda', 'Central', 'Eastern', 'Western', 'Northern'];
+    const CATEGORIES = [
+      'All',
+      'Plumbers',
+      'Electricians',
+      'Mechanics',
+      'Metal Fabricators',
+      'Delivery & Bodas',
+      'Carpentry',
+      'Appliance Repair'
+    ];
+
+    const DEFAULT_PROVIDERS = [
+      {
+        id: 'uv-1',
+        name: 'Katwe Steel & Gate Masters',
+        category: 'Metal Fabricators',
+        district: 'Kampala',
+        town: 'Makindye / Katwe',
+        region: 'Central',
+        price: '180,000 - 1,200,000',
+        rating: 4.9,
+        reviews: 54,
+        bio: 'Heavy-duty sliding gates, burglar-proof windows, stair railings & mobile welding repairs across Kampala.',
+        phone: '256772418920',
+        initials: 'KS',
+        verified: true
+      },
+      {
+        id: 'uv-2',
+        name: 'Nile Flow Plumbing Jinja',
+        category: 'Plumbers',
+        district: 'Jinja',
+        town: 'Main Street',
+        region: 'Eastern',
+        price: '30,000 - 150,000',
+        rating: 4.8,
+        reviews: 39,
+        bio: 'Fast leak detection, overhead water tank installations, blocked drains & modern bathroom fittings in Jinja & Njeru.',
+        phone: '256752881034',
+        initials: 'NF',
+        verified: true
+      },
+      {
+        id: 'uv-3',
+        name: 'Ankole Auto Diagnostics',
+        category: 'Mechanics',
+        district: 'Mbarara',
+        town: 'High Street',
+        region: 'Western',
+        price: '50,000 - 300,000',
+        rating: 4.9,
+        reviews: 61,
+        bio: 'Computerized car diagnostics, suspension rebuilds, hybrid servicing & 24/7 roadside rescue across Mbarara city.',
+        phone: '256701334512',
+        initials: 'AA',
+        verified: true
+      },
+      {
+        id: 'uv-4',
+        name: 'Acholi Bright Solar & Electric',
+        category: 'Electricians',
+        district: 'Gulu',
+        town: 'Layibi Division',
+        region: 'Northern',
+        price: '40,000 - 200,000',
+        rating: 4.8,
+        reviews: 28,
+        bio: 'Certified house wiring, Yaka meter troubleshooting, solar inverter installations & CCTV security setups in Gulu.',
+        phone: '256782609115',
+        initials: 'AB',
+        verified: true
+      },
+      {
+        id: 'uv-5',
+        name: 'Elgon Timber & Carpentry',
+        category: 'Carpentry',
+        district: 'Mbale',
+        town: 'Naboa Road',
+        region: 'Eastern',
+        price: '120,000 - 900,000',
+        rating: 4.9,
+        reviews: 33,
+        bio: 'Custom mahogany doors, kitchen cabinets, office desks, wardrobes & roofing timber work with clean finishing.',
+        phone: '256774920144',
+        initials: 'ET',
+        verified: true
+      },
+      {
+        id: 'uv-6',
+        name: 'Entebbe CoolFix Appliances',
+        category: 'Appliance Repair',
+        district: 'Entebbe',
+        town: 'Kitooro',
+        region: 'Central',
+        price: '45,000 - 180,000',
+        rating: 4.7,
+        reviews: 44,
+        bio: 'Fridge gas refilling, washing machine repairs, AC servicing & microwave fixes with same-day home visits.',
+        phone: '256756112890',
+        initials: 'EC',
+        verified: true
+      },
+      {
+        id: 'uv-7',
+        name: 'Mukono Swift Bodas & Parcels',
+        category: 'Delivery & Bodas',
+        district: 'Mukono',
+        town: 'Seeta / Town',
+        region: 'Central',
+        price: '5,000 - 30,000',
+        rating: 5.0,
+        reviews: 82,
+        bio: 'Reliable courier & errand riders with waterproof parcel boxes. Same-day deliveries between Mukono, Wakiso & Kampala.',
+        phone: '256775304811',
+        initials: 'MS',
+        verified: true
+      },
+      {
+        id: 'uv-8',
+        name: 'Wakiso ProPlumb Solutions',
+        category: 'Plumbers',
+        district: 'Wakiso',
+        town: 'Kira / Najjera',
+        region: 'Central',
+        price: '35,000 - 140,000',
+        rating: 4.8,
+        reviews: 47,
+        bio: 'Residential & apartment plumbing, solar water heaters, septic line clearing & pressure pump setups.',
+        phone: '256704221980',
+        initials: 'WP',
+        verified: true
+      },
+      {
+        id: 'uv-9',
+        name: 'Tooro Precision Mechanics',
+        category: 'Mechanics',
+        district: 'Fort Portal',
+        town: 'Kisenyi',
+        region: 'Western',
+        price: '50,000 - 250,000',
+        rating: 4.8,
+        reviews: 26,
+        bio: '4x4 tour vehicle servicing, brake systems, engine tune-ups & emergency breakdown assistance in Fort Portal.',
+        phone: '256772903417',
+        initials: 'TP',
+        verified: true
+      },
+      {
+        id: 'uv-10',
+        name: 'West Nile Tech & Appliance',
+        category: 'Appliance Repair',
+        district: 'Arua',
+        town: 'Rhino Camp Rd',
+        region: 'Northern',
+        price: '40,000 - 160,000',
+        rating: 4.7,
+        reviews: 19,
+        bio: 'TV screen & board repairs, generator servicing, solar batteries & deep freezer maintenance in Arua City.',
+        phone: '256783441205',
+        initials: 'WN',
+        verified: true
+      }
+    ];
+
+    // App State
+    let providers = loadProviders();
+    let quotes = loadQuotes();
+    let activeRegion = 'All Uganda';
+    let activeDistrict = 'All';
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let pendingProvider = null;
+
+    // =========================================================
+    // 2. LocalStorage Helpers
+    // =========================================================
+    function loadProviders() {
+      try {
+        const saved = localStorage.getItem(STORAGE_PROVIDERS_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.warn('Could not read providers', e);
+      }
+      return [...DEFAULT_PROVIDERS];
+    }
+
+    function saveProviders() {
+      try {
+        localStorage.setItem(STORAGE_PROVIDERS_KEY, JSON.stringify(providers));
+      } catch (e) {
+        console.warn('Could not save providers', e);
+      }
+    }
+
+    function loadQuotes() {
+      try {
+        const saved = localStorage.getItem(STORAGE_QUOTES_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.warn('Could not read quotes', e);
+      }
+      return [];
+    }
+
+    function saveQuotes() {
+      try {
+        localStorage.setItem(STORAGE_QUOTES_KEY, JSON.stringify(quotes));
+      } catch (e) {
+        console.warn('Could not save quotes', e);
+      }
+    }
+
+    // =========================================================
+    // 3. Rendering Functions
+    // =========================================================
+    function renderRegionPills() {
+      const container = document.getElementById('regionPills');
+      container.innerHTML = REGIONS.map(reg => {
+        const isActive = activeRegion === reg;
+        return `
+          <button
+            onclick="selectRegion('${reg}')"
+            class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer border ${
+              isActive
+                ? 'bg-xblue text-white border-xblue'
+                : 'bg-xblack text-xmuted border-xborder hover:text-white hover:border-white/40'
+            }"
+          >
+            ${reg}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = activeCategory === cat;
+        return `
+          <button
+            onclick="selectCategory('${escapeAttr(cat)}')"
+            class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer border ${
+              isActive
+                ? 'bg-white text-black border-white'
+                : 'bg-xblack text-xmuted border-xborder hover:text-white hover:border-white/40'
+            }"
+          >
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getFilteredProviders() {
+      return providers.filter(p => {
+        const matchesRegion = activeRegion === 'All Uganda' || p.region === activeRegion;
+        const matchesDistrict = activeDistrict === 'All' || (p.district || '').toLowerCase() === activeDistrict.toLowerCase();
+        const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) return matchesRegion && matchesDistrict && matchesCat;
+        const searchable = `${p.name} ${p.category} ${p.district} ${p.town || ''} ${p.region} ${p.bio}`.toLowerCase();
+        return matchesRegion && matchesDistrict && matchesCat && searchable.includes(q);
+      });
+    }
+
+    function renderProviders() {
+      const feed = document.getElementById('providersFeed');
+      const emptyState = document.getElementById('emptyState');
+      const countEl = document.getElementById('providerCount');
+      const scopeEl = document.getElementById('activeScopeLabel');
+      const list = getFilteredProviders();
+
+      countEl.textContent = list.length;
+      if (activeDistrict !== 'All') {
+        scopeEl.textContent = `in ${activeDistrict}`;
+      } else if (activeRegion !== 'All Uganda') {
+        scopeEl.textContent = `in ${activeRegion} Uganda`;
+      } else {
+        scopeEl.textContent = 'across Uganda';
+      }
+
+      if (list.length === 0) {
+        feed.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      feed.innerHTML = list.map(p => {
+        const locationLabel = p.town ? `${p.town}, ${p.district}` : p.district;
+        const waText = encodeURIComponent(`Hi ${p.name}, I found you on Uganda Verify and need ${p.category} help in ${locationLabel}.`);
+        const waUrl = `https://wa.me/${p.phone}?text=${waText}`;
+        const telUrl = `tel:+${p.phone}`;
+        const isNewBadge = p.isNew
+          ? `<span class="text-[10px] font-bold bg-verify/15 text-verify px-2 py-0.5 rounded-full ml-1">NEW</span>`
+          : '';
+
+        return `
+          <article class="px-4 py-4 hover:bg-xcard/40 transition">
+            <div class="flex gap-3">
+              <!-- Avatar -->
+              <div class="w-11 h-11 rounded-full bg-xcard border border-xborder text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                ${escapeHtml(p.initials || 'UV')}
+              </div>
+
+              <!-- Content -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1 flex-wrap">
+                      <h3 class="text-[15px] font-bold text-white leading-tight truncate">${escapeHtml(p.name)}</h3>
+                      <svg class="w-4 h-4 text-verify shrink-0" viewBox="0 0 24 24" fill="currentColor" title="Verified Pro">
+                        <path d="M12 2L14.4 4.1L17.5 3.6L18.7 6.5L21.5 7.9L20.9 11L22.5 13.7L20.4 16L20.4 19.1L17.3 19.8L15.4 22.3L12.5 21.1L9.6 22.3L7.7 19.8L4.6 19.1L4.6 16L2.5 13.7L4.1 11L3.5 7.9L6.3 6.5L7.5 3.6L10.6 4.1L12 2ZM10.8 15.6L16.5 9.9L15.1 8.5L10.8 12.8L8.9 10.9L7.5 12.3L10.8 15.6Z"/>
+                      </svg>
+                      ${isNewBadge}
+                    </div>
+                    <div class="text-xs text-xmuted flex items-center gap-1.5 mt-0.5 flex-wrap">
+                      <span class="text-white/90 font-medium">${escapeHtml(p.category)}</span>
+                      <span>&middot;</span>
+                      <span>${escapeHtml(locationLabel)}</span>
+                      <span>&middot;</span>
+                      <span class="text-xblue">${escapeHtml(p.region)}</span>
+                    </div>
+                  </div>
+
+                  <!-- Rating Pill -->
+                  <div class="shrink-0 flex items-center gap-1 bg-xcard border border-xborder rounded-full px-2.5 py-1 text-xs">
+                    <span class="text-yellow-400">★</span>
+                    <span class="font-bold text-white">${Number(p.rating).toFixed(1)}</span>
+                    <span class="text-xmuted">(${p.reviews})</span>
+                  </div>
+                </div>
+
+                <!-- Short Description -->
+                <p class="text-sm text-xtext/90 leading-relaxed mt-2">
+                  ${escapeHtml(p.bio)}
+                </p>
+
+                <!-- Starting Price + Action Buttons -->
+                <div class="mt-3 pt-3 border-t border-xborder/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div>
+                    <span class="text-[11px] text-xmuted block">Starting price</span>
+                    <span class="text-xs sm:text-sm font-bold text-white">${escapeHtml(p.price)} UGX</span>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <button
+                      onclick="openQuoteModal('${escapeAttr(p.name)}', '${escapeAttr(p.district)}')"
+                      class="px-3 py-1.5 rounded-full border border-xblue/50 bg-xblue/10 hover:bg-xblue/20 text-xblue text-xs font-semibold transition cursor-pointer"
+                    >
+                      Request Quote
+                    </button>
+                    <a
+                      href="${telUrl}"
+                      class="px-3 py-1.5 rounded-full border border-xborder hover:border-white/50 hover:bg-xcard text-white text-xs font-semibold flex items-center gap-1 transition"
+                    >
+                      <span>Call</span>
+                    </a>
+                    <a
+                      href="${waUrl}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-3 py-1.5 rounded-full bg-white hover:bg-neutral-200 text-black text-xs font-bold flex items-center gap-1 transition"
+                    >
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderRecentQuotes() {
+      const section = document.getElementById('recentQuotesSection');
+      const listEl = document.getElementById('recentQuotesList');
+      if (!quotes.length) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+      listEl.innerHTML = quotes.slice(0, 3).map(q => `
+        <div class="bg-xblack border border-xborder rounded-2xl px-3.5 py-2.5 flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-white truncate">
+              ${escapeHtml(q.name)} &middot; ${escapeHtml(q.district)}${q.targetProvider ? ` → ${escapeHtml(q.targetProvider)}` : ''}
+            </div>
+            <p class="text-xs text-xmuted truncate mt-0.5">${escapeHtml(q.details)}</p>
+          </div>
+          <span class="shrink-0 text-[10px] font-bold bg-verify/15 text-verify px-2 py-0.5 rounded-full">Sent</span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // 4. Filter & Search Handlers
+    // =========================================================
+    function selectRegion(reg) {
+      activeRegion = reg;
+      activeDistrict = 'All';
+      document.getElementById('districtSelect').value = 'All';
+      renderRegionPills();
+      renderProviders();
+    }
+
+    function handleDistrictChange(dist) {
+      activeDistrict = dist;
+      if (dist !== 'All') {
+        activeRegion = 'All Uganda';
+        renderRegionPills();
+      }
+      renderProviders();
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      renderProviders();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', val.trim().length === 0);
+      renderProviders();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleSearch('');
+    }
+
+    function resetFilters() {
+      activeRegion = 'All Uganda';
+      activeDistrict = 'All';
+      activeCategory = 'All';
+      document.getElementById('districtSelect').value = 'All';
+      clearSearch();
+      renderRegionPills();
+      renderCategoryPills();
+      renderProviders();
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // 5. Request a Quote Modal Logic
+    // =========================================================
+    function openQuoteModal(targetProvider = '', targetDistrict = '') {
+      const targetInput = document.getElementById('quoteTargetProvider');
+      const targetBanner = document.getElementById('quoteTargetBanner');
+      const targetNameEl = document.getElementById('quoteTargetName');
+
+      targetInput.value = targetProvider;
+      if (targetProvider) {
+        targetNameEl.textContent = targetProvider;
+        targetBanner.classList.remove('hidden');
+      } else {
+        targetBanner.classList.add('hidden');
+      }
+
+      if (targetDistrict) {
+        const select = document.getElementById('quoteDistrict');
+        const exists = Array.from(select.options).some(o => o.value === targetDistrict);
+        if (exists) select.value = targetDistrict;
+      }
+
+      document.getElementById('quoteModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeQuoteModal() {
+      document.getElementById('quoteModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function submitQuote(e) {
+      e.preventDefault();
+      const newQuote = {
+        id: 'quote-' + Date.now(),
+        targetProvider: document.getElementById('quoteTargetProvider').value,
+        name: document.getElementById('quoteName').value.trim(),
+        district: document.getElementById('quoteDistrict').value,
+        phone: document.getElementById('quotePhone').value.trim(),
+        details: document.getElementById('quoteDetails').value.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      quotes.unshift(newQuote);
+      saveQuotes();
+      renderRecentQuotes();
+      document.getElementById('quoteForm').reset();
+      closeQuoteModal();
+      showToast('Quote request sent! Verified pros will contact you shortly.');
+    }
+
+    function clearQuotes() {
+      quotes = [];
+      saveQuotes();
+      renderRecentQuotes();
+      showToast('Quote history cleared');
+    }
+
+    // =========================================================
+    // 6. Get Verified (Pro) Onboarding & Simulated Payment
+    // =========================================================
+    function openVerifyModal() {
+      document.getElementById('verifyForm').classList.remove('hidden');
+      document.getElementById('ussdPromptStep').classList.add('hidden');
+      document.getElementById('verifySuccessStep').classList.add('hidden');
+      document.getElementById('verifyModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVerifyModal() {
+      document.getElementById('verifyModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function normalizeUgPhone(raw) {
+      const digits = raw.replace(/\D/g, '');
+      if (digits.startsWith('256')) return digits;
+      if (digits.startsWith('0')) return '256' + digits.slice(1);
+      return '256' + digits;
+    }
+
+    function triggerPaymentPrompt(e) {
+      e.preventDefault();
+      const name = document.getElementById('provName').value.trim();
+      const category = document.getElementById('provCategory').value;
+      const region = document.getElementById('provRegion').value;
+      const district = document.getElementById('provDistrict').value.trim();
+      const price = document.getElementById('provPrice').value.trim();
+      const rawPhone = document.getElementById('provPhone').value.trim();
+      const bio = document.getElementById('provBio').value.trim();
+      const network = document.querySelector('input[name="momoNetwork"]:checked').value;
+
+      const initials = name
+        .split(' ')
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(w => w[0].toUpperCase())
+        .join('') || 'UV';
+
+      pendingProvider = {
+        id: 'uv-' + Date.now(),
+        name,
+        category,
+        region,
+        district,
+        town: '',
+        price,
+        rating: 5.0,
+        reviews: 1,
+        bio,
+        phone: normalizeUgPhone(rawPhone),
+        initials,
+        verified: true,
+        isNew: true,
+        network
+      };
+
+      const badge = document.getElementById('ussdNetworkBadge');
+      badge.textContent = network;
+      badge.className = network === 'MTN MoMo'
+        ? 'inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-mtn text-black mb-2'
+        : 'inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-airtel text-white mb-2';
+
+      document.getElementById('ussdPhoneDisplay').textContent = rawPhone;
+      document.getElementById('ussdPinInput').value = '';
+      document.getElementById('verifyForm').classList.add('hidden');
+      document.getElementById('ussdPromptStep').classList.remove('hidden');
+    }
+
+    function cancelUssd() {
+      document.getElementById('ussdPromptStep').classList.add('hidden');
+      document.getElementById('verifyForm').classList.remove('hidden');
+    }
+
+    function confirmUssdPin() {
+      const pin = document.getElementById('ussdPinInput').value.trim();
+      if (pin.length < 4) {
+        showToast('Enter any 4-digit PIN to simulate payment');
+        return;
+      }
+
+      if (pendingProvider) {
+        document.getElementById('successNetwork').textContent = pendingProvider.network;
+        providers.unshift(pendingProvider);
+        saveProviders();
+        pendingProvider = null;
+      }
+
+      document.getElementById('ussdPromptStep').classList.add('hidden');
+      document.getElementById('verifySuccessStep').classList.remove('hidden');
+      document.getElementById('verifyForm').reset();
+    }
+
+    function finishVerification() {
+      resetFilters();
+      closeVerifyModal();
+      scrollToTop();
+      showToast('Your Verified Pro profile is now live!');
+    }
+
+    // =========================================================
+    // 7. Utilities
+    // =========================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    document.getElementById('quoteModal').addEventListener('click', (e) => {
+      if (e.target.id === 'quoteModal') closeQuoteModal();
+    });
+    document.getElementById('verifyModal').addEventListener('click', (e) => {
+      if (e.target.id === 'verifyModal') closeVerifyModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderRegionPills();
+      renderCategoryPills();
+      renderProviders();
+      renderRecentQuotes();
+    });
+  </script>
+</body>
+</html>
+```-- =====================================================================
+-- 1. EXTENSIONS
+-- =====================================================================
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+
+-- =====================================================================
+-- 2. TABLES
+-- =====================================================================
+-- Public provider directory profiles
+create table if not exists public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  full_name text not null,
+  business_name text,
+  trade text,
+  region text,
+  district text,
+  phone_whatsapp text,
+  verification_status text not null default 'unverified'
+    check (verification_status in ('unverified', 'pending', 'verified', 'expired', 'rejected')),
+  verified_at timestamptz,
+  verified_until timestamptz,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_profiles_verified_until
+  on public.profiles (verification_status, verified_until)
+  where verification_status = 'verified';
+
+-- Private KYC submissions (National ID front/back + selfie)
+create table if not exists public.kyc_submissions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null unique references auth.users(id) on delete cascade,
+  phone_whatsapp text not null,
+  id_front_path text not null,
+  id_back_path text not null,
+  selfie_path text not null,
+  face_match_note text,
+  status text not null default 'pending'
+    check (status in ('pending', 'approved', 'rejected')),
+  reviewer_notes text,
+  created_at timestamptz not null default now(),
+  reviewed_at timestamptz
+);
+
+create index if not exists idx_kyc_status on public.kyc_submissions (status);
+
+-- Server-only OTP storage (SHA-256 hashed codes)
+create table if not exists public.phone_otps (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  phone_e164 text not null,
+  channel text not null check (channel in ('sms', 'whatsapp')),
+  code_hash text not null,
+  attempts int not null default 0,
+  expires_at timestamptz not null,
+  verified_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_phone_otps_user_phone on public.phone_otps (user_id, phone_e164);
+
+-- Idempotent Mobile Money payment ledger
+create table if not exists public.badge_payments (
+  id uuid primary key default gen_random_uuid(),
+  provider_id uuid not null references public.profiles(id) on delete cascade,
+  tx_ref text not null unique,
+  flw_tx_id text not null unique,
+  amount_ugx bigint not null,
+  channel text,
+  paid_at timestamptz not null default now()
+);
+
+-- Renewal reminder log (prevents duplicate WhatsApp/SMS reminders)
+create table if not exists public.badge_renewal_reminders (
+  id uuid primary key default gen_random_uuid(),
+  provider_id uuid not null references public.profiles(id) on delete cascade,
+  cycle_expires_at timestamptz not null,
+  channel text not null check (channel in ('whatsapp', 'sms')),
+  sent_at timestamptz not null default now(),
+  unique (provider_id, cycle_expires_at, channel)
+);
+
+-- =====================================================================
+-- 3. ROW LEVEL SECURITY (RLS)
+-- =====================================================================
+alter table public.profiles enable row level security;
+alter table public.kyc_submissions enable row level security;
+alter table public.phone_otps enable row level security;
+alter table public.badge_payments enable row level security;
+alter table public.badge_renewal_reminders enable row level security;
+
+-- Profiles
+create policy "profiles_public_read" on public.profiles
+  for select using (true);
+
+create policy "profiles_owner_insert" on public.profiles
+  for insert to authenticated
+  with check ((select auth.uid()) = id and verification_status = 'unverified');
+
+create policy "profiles_owner_update" on public.profiles
+  for update to authenticated
+  using ((select auth.uid()) = id)
+  with check ((select auth.uid()) = id);
+
+-- KYC Submissions
+create policy "kyc_owner_insert" on public.kyc_submissions
+  for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+
+create policy "kyc_owner_select" on public.kyc_submissions
+  for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+create policy "kyc_admin_all" on public.kyc_submissions
+  for all to authenticated
+  using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+  with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+-- phone_otps, badge_payments, badge_renewal_reminders have NO client policies
+-- (accessed strictly by Edge Functions using service_role).
+
+-- =====================================================================
+-- 4. PRIVATE STORAGE BUCKET POLICIES (create bucket 'kyc-docs' as Private)
+-- =====================================================================
+create policy "kyc_bucket_owner_upload" on storage.objects
+  for insert to authenticated
+  with check (
+    bucket_id = 'kyc-docs'
+    and (storage.foldername(name))[1] = (select auth.uid())::text
+  );
+
+create policy "kyc_bucket_owner_read" on storage.objects
+  for select to authenticated
+  using (
+    bucket_id = 'kyc-docs'
+    and (storage.foldername(name))[1] = (select auth.uid())::text
+  );
+
+create policy "kyc_bucket_admin_all" on storage.objects
+  for all to authenticated
+  using (
+    bucket_id = 'kyc-docs'
+    and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+  )
+  with check (
+    bucket_id = 'kyc-docs'
+    and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+  );
+
+-- =====================================================================
+-- 5. ATOMIC ADMIN REVIEW RPC
+-- =====================================================================
+create or replace function public.review_kyc_submission(
+  p_submission_id uuid,
+  p_user_id uuid,
+  p_decision text,
+  p_reviewer_id uuid,
+  p_notes text default null
+)
+returns table (
+  submission_id uuid,
+  user_id uuid,
+  submission_status text,
+  profile_verification_status text,
+  verified_at timestamptz
+)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_now timestamptz := now();
+  v_profile_status text;
+  v_verified_at timestamptz;
+begin
+  if p_decision not in ('approved', 'rejected') then
+    raise exception 'Invalid decision: %', p_decision using errcode = '22023';
+  end if;
+
+  update public.kyc_submissions
+  set
+    status = p_decision,
+    reviewer_notes = coalesce(p_notes, reviewer_notes),
+    reviewed_at = v_now
+  where id = p_submission_id
+    and user_id = p_user_id;
+
+  if not found then
+    raise exception 'KYC submission not found for user' using errcode = 'P0002';
+  end if;
+
+  if p_decision = 'approved' then
+    v_profile_status := 'verified';
+    v_verified_at := v_now;
+
+    update public.profiles
+    set
+      verification_status = 'verified',
+      verified_at = v_now,
+      verified_until = greatest(coalesce(verified_until, v_now), v_now) + interval '30 days'
+    where id = p_user_id;
+  else
+    v_profile_status := 'rejected';
+    v_verified_at := null;
+
+    update public.profiles
+    set verification_status = 'rejected'
+    where id = p_user_id;
+  end if;
+
+  return query
+  select p_submission_id, p_user_id, p_decision, v_profile_status, v_verified_at;
+end;
+$$;
+
+revoke all on function public.review_kyc_submission(uuid, uuid, text, uuid, text) from public;
+revoke all on function public.review_kyc_submission(uuid, uuid, text, uuid, text) from anon, authenticated;
+grant execute on function public.review_kyc_submission(uuid, uuid, text, uuid, text) to service_role;
+
+-- =====================================================================
+-- 6. AUTO-EXPIRE 30-DAY BADGES & CRON SCHEDULES
+-- =====================================================================
+create or replace function public.expire_verified_badges()
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_updated integer;
+begin
+  update public.profiles
+  set verification_status = 'expired'
+  where verification_status = 'verified'
+    and verified_until is not null
+    and verified_until <= now();
+
+  get diagnostics v_updated = row_count;
+  return v_updated;
+end;
+$$;
+
+revoke all on function public.expire_verified_badges() from public;
+grant execute on function public.expire_verified_badges() to service_role;
+
+-- Hourly expiry at minute 5
+select cron.schedule(
+  'uganda-verify-expire-badges',
+  '5 * * * *',
+  $$select public.expire_verified_badges();$$
+);
+
+-- Daily 3-day renewal reminder trigger at 09:00 UTC
+-- (Replace YOUR_PROJECT_REF and add 'cron_secret' to Supabase Vault first)
+select cron.schedule(
+  'uganda-verify-renewal-reminders',
+  '0 9 * * *',
+  $$
+  select net.http_post(
+    url := 'https://YOUR_PROJECT_REF.supabase.co/functions/v1/send-renewal-reminders',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'x-cron-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'cron_secret' limit 1)
+    ),
+    body := '{"window_days": 3}'::jsonb
+  );
+  $$
+);
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const admin = createClient(
+  Deno.env.get('SUPABASE_URL')!,
+  Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+);
+
+function normalizeUgPhone(raw: string): string | null {
+  const digits = raw.replace(/\D/g, '');
+  if (/^2567\d{8}$/.test(digits)) return `+${digits}`;
+  if (/^07\d{8}$/.test(digits)) return `+256${digits.slice(1)}`;
+  return null;
+}
+
+async function sha256(input: string): Promise<string> {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+Deno.serve(async (req) => {
+  const token = (req.headers.get('Authorization') ?? '').replace('Bearer ', '');
+  const { data: { user } } = await admin.auth.getUser(token);
+  if (!user) return new Response('Unauthorized', { status: 401 });
+
+  const { phone, channel = 'whatsapp' } = await req.json();
+  const phoneE164 = normalizeUgPhone(String(phone || ''));
+  if (!phoneE164) return new Response('Use a valid +256 mobile number.', { status: 400 });
+
+  const since = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+  const { count } = await admin
+    .from('phone_otps')
+    .select('*', { count: 'exact', head: true })
+    .eq('user_id', user.id)
+    .gte('created_at', since);
+  if ((count ?? 0) >= 3) return new Response('Too many OTP requests. Wait a few minutes.', { status: 429 });
+
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  const codeHash = await sha256(`${user.id}:${phoneE164}:${code}`);
+  const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString();
+
+  await admin.from('phone_otps').insert({
+    user_id: user.id,
+    phone_e164: phoneE164,
+    channel,
+    code_hash: codeHash,
+    expires_at: expiresAt,
+  });
+
+  if (channel === 'whatsapp') {
+    const sid = Deno.env.get('TWILIO_ACCOUNT_SID')!;
+    const auth = Deno.env.get('TWILIO_AUTH_TOKEN')!;
+    const serviceSid = Deno.env.get('TWILIO_VERIFY_SID')!;
+    await fetch(`https://verify.twilio.com/v2/Services/${serviceSid}/Verifications`, {
+      method: 'POST',
+      headers: {
+        Authorization: 'Basic ' + btoa(`${sid}:${auth}`),
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: new URLSearchParams({ To: phoneE164, Channel: 'whatsapp' }),
+    });
+  } else {
+    await fetch(Deno.env.get('UG_SMS_API_URL')!, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        api_key: Deno.env.get('UG_SMS_API_KEY'),
+        phone: phoneE164.replace('+', ''),
+        message: `Uganda Verify code: ${code}. Expires in 5 mins.`,
+      }),
+    });
+  }
+
+  return Response.json({ ok: true, phone: phoneE164 });
+});
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const admin = createClient(
+  Deno.env.get('SUPABASE_URL')!,
+  Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+);
+
+async function sha256(input: string): Promise<string> {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+Deno.serve(async (req) => {
+  const token = (req.headers.get('Authorization') ?? '').replace('Bearer ', '');
+  const { data: { user } } = await admin.auth.getUser(token);
+  if (!user) return new Response('Unauthorized', { status: 401 });
+
+  const { phone, code } = await req.json();
+  const { data: latest } = await admin
+    .from('phone_otps')
+    .select('*')
+    .eq('user_id', user.id)
+    .eq('phone_e164', phone)
+    .is('verified_at', null)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (!latest) return new Response('No active OTP found.', { status: 400 });
+  if (new Date(latest.expires_at) < new Date()) return new Response('OTP expired.', { status: 400 });
+  if (latest.attempts >= 5) return new Response('Too many wrong attempts.', { status: 429 });
+
+  const expected = await sha256(`${user.id}:${phone}:${String(code).trim()}`);
+  if (expected !== latest.code_hash) {
+    await admin.from('phone_otps').update({ attempts: latest.attempts + 1 }).eq('id', latest.id);
+    return new Response('Invalid OTP code.', { status: 400 });
+  }
+
+  await admin.from('phone_otps').update({ verified_at: new Date().toISOString() }).eq('id', latest.id);
+  return Response.json({ verified: true, phone });
+});
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+};
+
+function jsonResponse(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  });
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+  if (req.method !== 'POST') return jsonResponse({ error: 'Method Not Allowed' }, 405);
+
+  const supabaseUrl = Deno.env.get('SUPABASE_URL');
+  const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
+  const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  if (!supabaseUrl || !anonKey || !serviceRoleKey) {
+    return jsonResponse({ error: 'Server misconfigured' }, 500);
+  }
+
+  const token = /^Bearer\s+(.+)$/i.exec((req.headers.get('Authorization') ?? '').trim())?.[1];
+  if (!token) return jsonResponse({ error: 'Missing Bearer token' }, 401);
+
+  const authClient = createClient(supabaseUrl, anonKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data: authData, error: authError } = await authClient.auth.getUser(token);
+  if (authError || !authData.user) return jsonResponse({ error: 'Invalid or expired JWT' }, 401);
+  if (authData.user.app_metadata?.role !== 'admin') {
+    return jsonResponse({ error: 'Forbidden: admin role required' }, 403);
+  }
+
+  const body = await req.json().catch(() => ({}));
+  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const submissionId = String(body.submissionId ?? '');
+  const userId = String(body.userId ?? '');
+  const decision = String(body.status ?? '');
+  const notes = typeof body.notes === 'string' ? body.notes.slice(0, 500) : null;
+
+  if (!uuidRegex.test(submissionId) || !uuidRegex.test(userId)) {
+    return jsonResponse({ error: 'submissionId and userId must be valid UUIDs' }, 400);
+  }
+  if (decision !== 'approved' && decision !== 'rejected') {
+    return jsonResponse({ error: "status must be 'approved' or 'rejected'" }, 400);
+  }
+
+  const adminClient = createClient(supabaseUrl, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data, error } = await adminClient.rpc('review_kyc_submission', {
+    p_submission_id: submissionId,
+    p_user_id: userId,
+    p_decision: decision,
+    p_reviewer_id: authData.user.id,
+    p_notes: notes,
+  });
+
+  if (error) return jsonResponse({ error: error.message }, error.code === 'P0002' ? 404 : 500);
+  return jsonResponse({ ok: true, result: Array.isArray(data) ? data[0] : data });
+});
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+};
+
+function jsonResponse(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  });
+}
+
+function normalizeUgPhone(raw: string): string | null {
+  const digits = raw.replace(/\D/g, '');
+  if (/^2567\d{8}$/.test(digits)) return digits;
+  if (/^07\d{8}$/.test(digits)) return `256${digits.slice(1)}`;
+  return null;
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+  if (req.method !== 'POST') return jsonResponse({ error: 'Method Not Allowed' }, 405);
+
+  const supabaseUrl = Deno.env.get('SUPABASE_URL');
+  const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
+  const flwSecretKey = Deno.env.get('FLW_SECRET_KEY');
+  const amountUgx = Number(Deno.env.get('BADGE_PRICE_UGX') ?? '20000');
+  if (!supabaseUrl || !anonKey || !flwSecretKey) return jsonResponse({ error: 'Server misconfigured' }, 500);
+
+  const token = /^Bearer\s+(.+)$/i.exec((req.headers.get('Authorization') ?? '').trim())?.[1];
+  if (!token) return jsonResponse({ error: 'Missing Bearer token' }, 401);
+
+  const authClient = createClient(supabaseUrl, anonKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data: authData, error: authError } = await authClient.auth.getUser(token);
+  if (authError || !authData.user) return jsonResponse({ error: 'Invalid or expired JWT' }, 401);
+
+  const body = await req.json().catch(() => ({}));
+  const phoneNumber = normalizeUgPhone(String(body.phone_number ?? ''));
+  if (!phoneNumber) return jsonResponse({ error: 'Enter a valid Uganda Mobile Money number (+256 7XX...)' }, 400);
+
+  const network = String(body.network ?? 'MTN').toUpperCase();
+  if (network !== 'MTN' && network !== 'AIRTEL') {
+    return jsonResponse({ error: "network must be 'MTN' or 'AIRTEL'" }, 400);
+  }
+
+  const user = authData.user;
+  const txRef = `UVBADGE_${user.id}_${Date.now()}`;
+
+  const flwRes = await fetch('https://api.flutterwave.com/v3/charges?type=mobile_money_uganda', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${flwSecretKey}`,
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      tx_ref: txRef,
+      amount: amountUgx,
+      currency: 'UGX',
+      email: user.email ?? `${user.id}@ugandaverify.local`,
+      phone_number: phoneNumber,
+      fullname: String(body.fullname ?? user.user_metadata?.full_name ?? 'Uganda Verify Provider').slice(0, 100),
+      network,
+      redirect_url: body.redirect_url || undefined,
+      meta: { provider_id: user.id, purpose: 'verified_badge_30d' },
+    }),
+  });
+
+  const flwData = await flwRes.json().catch(() => ({}));
+  if (!flwRes.ok || flwData.status !== 'success') {
+    return jsonResponse({ error: flwData.message || 'Failed to initiate Mobile Money charge' }, flwRes.ok ? 400 : 502);
+  }
+
+  const authInfo = flwData.meta?.authorization ?? {};
+  return jsonResponse({
+    ok: true,
+    tx_ref: txRef,
+    amount_ugx: amountUgx,
+    network,
+    status: flwData.status,
+    message: flwData.message || 'Charge initiated. Approve the USSD prompt on your phone.',
+    authorization_mode: authInfo.mode ?? 'ussd_push',
+    redirect_url: authInfo.redirect ?? null,
+    flw_tx_id: flwData.data?.id ?? null,
+  });
+});
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const admin = createClient(
+  Deno.env.get('SUPABASE_URL')!,
+  Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+);
+
+function timingSafeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function computeHmacSha256Base64(secret: string, rawBody: Uint8Array): Promise<string> {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, rawBody);
+  return btoa(String.fromCharCode(...new Uint8Array(sig)));
+}
+
+async function verifySignature(req: Request, rawBytes: Uint8Array, secretHash: string): Promise<boolean> {
+  const v4Sig = req.headers.get('flutterwave-signature');
+  if (v4Sig) return timingSafeEqual(v4Sig.trim(), await computeHmacSha256Base64(secretHash, rawBytes));
+  const v3Hash = req.headers.get('verif-hash');
+  if (v3Hash) return timingSafeEqual(v3Hash.trim(), secretHash);
+  return false;
+}
+
+function parseProviderId(txRef: string): string | null {
+  return /^UVBADGE_([0-9a-fA-F-]{36})_/.exec(txRef)?.[1] ?? null;
+}
+
+Deno.serve(async (req) => {
+  if (req.method !== 'POST') return new Response('Method Not Allowed', { status: 405 });
+
+  const secretHash = Deno.env.get('FLW_SECRET_HASH');
+  const flwSecretKey = Deno.env.get('FLW_SECRET_KEY');
+  const expectedAmount = Number(Deno.env.get('BADGE_PRICE_UGX') ?? '20000');
+  if (!secretHash || !flwSecretKey) return new Response('Server misconfigured', { status: 500 });
+
+  const rawBytes = new Uint8Array(await req.arrayBuffer());
+  if (!(await verifySignature(req, rawBytes, secretHash))) {
+    return new Response('Invalid signature', { status: 401 });
+  }
+
+  const payload = JSON.parse(new TextDecoder().decode(rawBytes));
+  const eventName = String(payload.event ?? payload.type ?? '');
+  const data = payload.data ?? {};
+  const txId = data.id;
+  const txRef = String(data.tx_ref ?? data.reference ?? '');
+  if (!txId || !eventName.includes('charge')) return Response.json({ ignored: true });
+
+  const verifyRes = await fetch(`https://api.flutterwave.com/v3/transactions/${txId}/verify`, {
+    headers: { Authorization: `Bearer ${flwSecretKey}` },
+  });
+  if (!verifyRes.ok) return new Response('Verification failed', { status: 502 });
+
+  const verified = await verifyRes.json();
+  const tx = verified.data ?? {};
+  const paidStatus = String(tx.status ?? '').toLowerCase();
+  const currency = String(tx.currency ?? '').toUpperCase();
+  const amount = Number(tx.amount ?? 0);
+  const verifiedTxRef = String(tx.tx_ref ?? txRef);
+
+  if (
+    !['successful', 'succeeded'].includes(paidStatus) ||
+    currency !== 'UGX' ||
+    amount < expectedAmount ||
+    (txRef && verifiedTxRef !== txRef)
+  ) {
+    return Response.json({ ignored: true, reason: 'unmet_payment_criteria' });
+  }
+
+  const providerId = parseProviderId(verifiedTxRef);
+  if (!providerId) return new Response('Invalid tx_ref', { status: 400 });
+
+  const { data: existing } = await admin
+    .from('badge_payments')
+    .select('id')
+    .eq('flw_tx_id', String(txId))
+    .maybeSingle();
+  if (existing) return Response.json({ ok: true, duplicate: true });
+
+  await admin.from('badge_payments').insert({
+    provider_id: providerId,
+    tx_ref: verifiedTxRef,
+    flw_tx_id: String(txId),
+    amount_ugx: Math.round(amount),
+    channel: String(tx.payment_type ?? 'mobile_money_uganda'),
+  });
+
+  const { data: profile } = await admin
+    .from('profiles')
+    .select('verified_until')
+    .eq('id', providerId)
+    .single();
+
+  const nowMs = Date.now();
+  const currentExpiryMs = profile?.verified_until ? Date.parse(profile.verified_until) : 0;
+  const baseMs = Number.isFinite(currentExpiryMs) && currentExpiryMs > nowMs ? currentExpiryMs : nowMs;
+  const nextExpiry = new Date(baseMs + 30 * 24 * 60 * 60 * 1000).toISOString();
+
+  await admin
+    .from('profiles')
+    .update({
+      verification_status: 'verified',
+      verified_until: nextExpiry,
+      verified_at: new Date().toISOString(),
+    })
+    .eq('id', providerId);
+
+  return Response.json({ ok: true, provider_id: providerId, verified_until: nextExpiry });
+});
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const admin = createClient(
+  Deno.env.get('SUPABASE_URL')!,
+  Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+  { auth: { persistSession: false, autoRefreshToken: false } }
+);
+
+function timingSafeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+function normalizeUgPhone(raw: string): string | null {
+  const digits = raw.replace(/\D/g, '');
+  if (/^2567\d{8}$/.test(digits)) return `+${digits}`;
+  if (/^07\d{8}$/.test(digits)) return `+256${digits.slice(1)}`;
+  return null;
+}
+
+async function sendWhatsApp(toE164: string, body: string): Promise<boolean> {
+  const sid = Deno.env.get('TWILIO_ACCOUNT_SID');
+  const auth = Deno.env.get('TWILIO_AUTH_TOKEN');
+  const from = Deno.env.get('TWILIO_WHATSAPP_FROM');
+  if (!sid || !auth || !from) return false;
+  const res = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, {
+    method: 'POST',
+    headers: {
+      Authorization: 'Basic ' + btoa(`${sid}:${auth}`),
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: new URLSearchParams({ From: from, To: `whatsapp:${toE164}`, Body: body }),
+  });
+  return res.ok;
+}
+
+async function sendSms(toE164: string, body: string): Promise<boolean> {
+  const url = Deno.env.get('UG_SMS_API_URL');
+  const apiKey = Deno.env.get('UG_SMS_API_KEY');
+  if (!url || !apiKey) return false;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ api_key: apiKey, phone: toE164.replace('+', ''), message: body }),
+  });
+  return res.ok;
+}
+
+Deno.serve(async (req) => {
+  if (req.method !== 'POST') return new Response('Method Not Allowed', { status: 405 });
+
+  const expectedSecret = Deno.env.get('CRON_SECRET');
+  if (!expectedSecret || !timingSafeEqual(req.headers.get('x-cron-secret') ?? '', expectedSecret)) {
+    return new Response('Unauthorized', { status: 401 });
+  }
+
+  let windowDays = 3;
+  try {
+    const parsed = Number((await req.json())?.window_days);
+    if (Number.isFinite(parsed) && parsed >= 1 && parsed <= 14) windowDays = Math.floor(parsed);
+  } catch { /* default 3 */ }
+
+  const nowIso = new Date().toISOString();
+  const cutoffIso = new Date(Date.now() + windowDays * 24 * 60 * 60 * 1000).toISOString();
+
+  const { data: candidates, error } = await admin
+    .from('profiles')
+    .select('id, full_name, business_name, phone_whatsapp, verified_until')
+    .eq('verification_status', 'verified')
+    .not('verified_until', 'is', null)
+    .gt('verified_until', nowIso)
+    .lte('verified_until', cutoffIso)
+    .not('phone_whatsapp', 'is', null)
+    .order('verified_until', { ascending: true })
+    .limit(200);
+
+  if (error) return Response.json({ error: error.message }, { status: 500 });
+  if (!candidates?.length) return Response.json({ ok: true, reminded: 0, skipped: 0 });
+
+  const { data: existing } = await admin
+    .from('badge_renewal_reminders')
+    .select('provider_id, cycle_expires_at')
+    .in('provider_id', candidates.map((c) => c.id))
+    .in('cycle_expires_at', [...new Set(candidates.map((c) => c.verified_until))]);
+
+  const alreadySent = new Set((existing ?? []).map((r) => `${r.provider_id}:${r.cycle_expires_at}`));
+  const priceUgx = Deno.env.get('BADGE_PRICE_UGX') ?? '20000';
+  const renewUrl = Deno.env.get('RENEWAL_URL') ?? 'https://ugandaverify.example.com/renew';
+
+  let reminded = 0;
+  let skipped = 0;
+  for (const p of candidates) {
+    const key = `${p.id}:${p.verified_until}`;
+    if (alreadySent.has(key)) { skipped++; continue; }
+    const phoneE164 = normalizeUgPhone(p.phone_whatsapp);
+    if (!phoneE164) continue;
+
+    const msg = `Uganda Verify: ${p.business_name || p.full_name || 'Provider'}'s Verified badge expires on ${new Date(p.verified_until).toISOString().slice(0, 10)}. Renew for 30 days (${priceUgx} UGX via MTN MoMo / Airtel Money): ${renewUrl}`;
+    const channel = (await sendWhatsApp(phoneE164, msg)) ? 'whatsapp' : (await sendSms(phoneE164, msg)) ? 'sms' : null;
+    if (!channel) continue;
+
+    await admin.from('badge_renewal_reminders').upsert(
+      { provider_id: p.id, cycle_expires_at: p.verified_until, channel },
+      { onConflict: 'provider_id,cycle_expires_at,channel', ignoreDuplicates: true }
+    );
+    reminded++;
+  }
+
+  return Response.json({ ok: true, window_days: windowDays, reminded, skipped });
+});
+supabase functions deploy send-otp
+supabase functions deploy verify-otp
+supabase functions deploy review-kyc
+supabase functions deploy initiate-badge-momo
+supabase functions deploy flw-momo-webhook --no-verify-jwt
+supabase functions deploy send-renewal-reminders --no-verify-jwt
